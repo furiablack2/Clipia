@@ -47,7 +47,7 @@ footer button{color:var(--mute);font-size:13px}
 #pr{inset:0;max-height:none;height:100%;border-radius:0;background:var(--bg);z-index:6}
 .top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:8px 0}.top h3{font-size:30px;overflow-wrap:anywhere}.top p{color:var(--mute)}
 .pic{width:92px;height:92px;flex:none;border-radius:50%;background:var(--panel);border:2px solid var(--pink);font-size:50px;display:flex;align-items:center;justify-content:center}
-.stats{display:flex;gap:30px;margin:10px 0}.stats b{display:block;font-size:19px}.stats span{color:var(--mute);font-size:13px}
+.stats{display:flex;flex-wrap:wrap;gap:26px;margin:10px 0}.stats b{display:block;font-size:19px}.stats span{color:var(--mute);font-size:13px}
 .act{width:100%;border-radius:24px;padding:11px;font-weight:700;background:var(--pink);color:#fff}.act.alt{background:var(--panel)}
 .ytl{display:block;text-align:center;margin-top:10px;padding:10px;border-radius:24px;background:#e62117;color:#fff;font-weight:700;text-decoration:none}
 .bio{margin:12px 0;overflow-wrap:anywhere}
@@ -177,7 +177,7 @@ function showProfile(){
  const up=videos.filter(v=>v.user_id===shown);
  const top=el("div","top"),who=el("div");who.append(el("h3","",p?p.nick:"Sin perfil"),el("p","",p?"@"+p.nick:""));top.append(who,el("div","pic",p?.av||"👤"));
  const st=el("div","stats");
- for(const[n,t]of[[follows.filter(f=>f.follower_id===shown).length,"Siguiendo"],[follows.filter(f=>f.following_id===shown).length,"Seguidores"],[likes.filter(l=>up.some(v=>v.id===l.video_id)).length,"Me gusta"]]){const d=el("div");d.append(el("b","",n),el("span","",t));st.append(d)}
+ for(const[n,t]of[[follows.filter(f=>f.follower_id===shown).length,"Siguiendo"],[follows.filter(f=>f.following_id===shown).length,"Seguidores"],[likes.filter(l=>up.some(v=>v.id===l.video_id)).length,"Me gusta"],[up.filter(v=>v.approved).length,"Vídeos"]]){const d=el("div");d.append(el("b","",n),el("span","",t));st.append(d)}
  const on=follows.some(f=>f.follower_id===me?.id&&f.following_id===shown);
  const a=el("button","act"+(mine||on?" alt":""),mine?(p?"Editar perfil":"Crear perfil"):on?"Siguiendo ✓":"Seguir");
  a.onclick=async()=>{if(mine){$("pform").hidden=!$("pform").hidden;return}if(!need())return;
